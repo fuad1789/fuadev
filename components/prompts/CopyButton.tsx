@@ -83,11 +83,11 @@ export default function CopyButton({
     state === 'copied' ? labels.copied : state === 'error' ? labels.failed : labels.copy;
 
   const base =
-    'inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium transition-colors';
+    'inline-flex min-h-11 items-center justify-center gap-2 rounded-full text-sm font-semibold transition';
   const skin =
     variant === 'solid'
-      ? 'bg-fg px-4 py-2.5 text-white hover:opacity-90'
-      : 'border border-line bg-bg px-3 py-2 text-fg shadow-sm hover:bg-muted';
+      ? 'bg-fg px-6 text-bg hover:opacity-85'
+      : 'border border-line-strong px-5 text-fg hover:bg-muted';
 
   return (
     <button

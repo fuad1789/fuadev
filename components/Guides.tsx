@@ -1,10 +1,8 @@
 'use client';
 
-import Link from 'next/link';
 import { useLanguage } from '@/app/providers';
 import { guides } from '@/lib/guides';
 import GuideCard from './guides/GuideCard';
-import Reveal from './ui/Reveal';
 import SectionHeader from './ui/SectionHeader';
 
 /**
@@ -18,28 +16,15 @@ export default function Guides() {
   if (guides.length === 0) return null;
 
   return (
-    <section id="guides">
-      <div className="container-page py-16 sm:py-24">
-        <SectionHeader
-          eyebrow={t.guides.eyebrow}
-          title={t.guides.title}
-          subtitle={t.guides.subtitle}
-          action={
-            <Link
-              href="/guides"
-              className="inline-flex items-center gap-2 rounded-lg border border-line bg-bg px-4 py-2.5 text-sm font-medium shadow-sm transition-colors hover:bg-muted-2"
-            >
-              {t.guides.seeAll}
-              <span aria-hidden>→</span>
-            </Link>
-          }
-        />
+    <section id="guides" className="field-white">
+      <div className="container-page py-20 sm:py-28">
+        <SectionHeader title={t.guides.title} link={{ href: '/guides', label: t.guides.seeAll }} />
 
-        <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {guides.slice(0, 4).map((guide, index) => (
-            <Reveal as="li" key={guide.slug} delay={(index % 2) * 0.05} y={14}>
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+          {guides.slice(0, 4).map((guide) => (
+            <li key={guide.slug} className="md:only:col-span-2">
               <GuideCard guide={guide} />
-            </Reveal>
+            </li>
           ))}
         </ul>
       </div>

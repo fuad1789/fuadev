@@ -4,7 +4,7 @@ import type { InlineSpan, MarkdownBlock } from '@/lib/markdown';
 const HEADING_CLASS: Record<1 | 2 | 3, string> = {
   1: 'mt-10 text-lg font-semibold tracking-tight first:mt-0',
   2: 'mt-8 text-base font-semibold tracking-tight',
-  3: 'mt-8 text-sm font-semibold uppercase tracking-wide text-accent',
+  3: 'mt-8 text-sm font-semibold text-accent',
 };
 
 function Inline({ spans }: { spans: InlineSpan[] }) {
@@ -41,7 +41,7 @@ function Block({ block }: { block: MarkdownBlock }) {
     // Prompts are parsed without the rich option, so this is unreachable today —
     // it exists so the block union stays exhaustively handled.
     return (
-      <pre className="mt-3 overflow-x-auto rounded-lg border border-line bg-muted px-4 py-3 font-mono text-xs leading-relaxed text-fg-2">
+      <pre className="mt-3 overflow-x-auto border border-line bg-muted px-4 py-3 font-mono text-xs leading-relaxed text-fg-2">
         {block.text}
       </pre>
     );

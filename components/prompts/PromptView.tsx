@@ -28,16 +28,16 @@ export default function PromptView({ slug, body }: { slug: string; body: string 
 
   return (
     <div className="card overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-muted px-3 py-3 sm:px-4">
-        <div className="flex items-center rounded-lg border border-line bg-bg p-0.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line-strong bg-muted px-3 py-3 sm:px-4">
+        <div className="flex items-center border border-line bg-bg p-0.5">
           {modes.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => setMode(item.id)}
               aria-pressed={mode === item.id}
-              className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
-                mode === item.id ? 'bg-muted text-fg' : 'text-fg-3 hover:text-fg'
+              className={`px-3 py-1.5 text-sm font-medium transition-colors ${
+                mode === item.id ? 'bg-fg text-bg' : 'text-fg-2 hover:text-fg'
               }`}
             >
               {item.label}

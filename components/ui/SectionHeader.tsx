@@ -1,36 +1,30 @@
-'use client';
-
-import type { ReactNode } from 'react';
-import Reveal from './Reveal';
+import Link from 'next/link';
 
 interface SectionHeaderProps {
-  eyebrow: string;
   title: string;
   subtitle?: string;
-  action?: ReactNode;
+  link?: { href: string; label: string };
 }
 
-export default function SectionHeader({
-  eyebrow,
-  title,
-  subtitle,
-  action,
-}: SectionHeaderProps) {
-  return (
-    <Reveal className="mb-10 sm:mb-12">
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-        <div className="max-w-prose">
-          <span className="text-sm font-medium text-accent">{eyebrow}</span>
-          <h2 className="mt-2 text-3xl font-semibold sm:text-[2.5rem] sm:leading-[1.1]">
-            {title}
-          </h2>
-          {subtitle ? (
-            <p className="mt-3 text-base leading-relaxed text-fg-2">{subtitle}</p>
-          ) : null}
-        </div>
+/** Section title with, at most, one line under it and one link beside it. */
+export default function SectionHeader({ title, subtitle, link }: SectionHeaderProps) {
+  const isExternal = link?.href.startsWith('http');
 
-        {action ? <div className="shrink-0">{action}</div> : null}
+  return (
+    <div className="mb-8 sm:mb-12">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
+        <h2 className="display title-section">{title}</h2>
+        {link ? (
+          <Link
+            href={link.href}
+            {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            className="flex min-h-11 items-center text-base font-semibold underline decoration-2 underline-offset-4"
+          >
+            {link.label}
+          </Link>
+        ) : null}
       </div>
-    </Reveal>
+      {subtitle ? <p className="mt-4 max-w-prose text-lg leading-relaxed text-fg-2">{subtitle}</p> : null}
+    </div>
   );
 }

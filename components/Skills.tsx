@@ -13,8 +13,6 @@ import {
   SiTypescript,
 } from 'react-icons/si';
 import { useLanguage } from '@/app/providers';
-import Reveal from './ui/Reveal';
-import SectionHeader from './ui/SectionHeader';
 
 const ICONS: Record<string, ElementType> = {
   SiJavascript,
@@ -32,37 +30,32 @@ export default function Skills() {
   const { t } = useLanguage();
 
   return (
-    <section id="skills" className="container-page py-16 sm:py-24">
-      <SectionHeader eyebrow={t.skills.eyebrow} title={t.skills.title} />
+    <section id="skills" className="field-white">
+      <div className="container-page grid gap-8 py-20 sm:py-28 lg:grid-cols-12">
+        <h2 className="display title-section lg:col-span-5">{t.skills.title}</h2>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        {t.skills.services.map((service, i) => (
-          <Reveal key={service} delay={i * 0.05} y={14}>
-            <div className="card h-full px-5 py-5">
-              <p className="text-base font-medium">{service}</p>
-            </div>
-          </Reveal>
-        ))}
-      </div>
+        <div className="lg:col-span-7">
+          <ul className="flex flex-col gap-3 md:gap-4">
+            {t.skills.services.map((service) => (
+              <li key={service} className="display text-[1.75rem] md:text-[2.75rem]">
+                {service}
+              </li>
+            ))}
+          </ul>
 
-      <Reveal delay={0.1}>
-        <div className="mt-10">
-          <p className="text-sm font-medium text-fg-3">{t.skills.technologiesTitle}</p>
-          <ul className="mt-4 flex flex-wrap gap-2">
+          <ul aria-label={t.skills.technologiesTitle} className="mt-10 flex flex-wrap gap-x-6 gap-y-4 md:mt-14 md:gap-x-8">
             {t.skills.technologies.map((tech) => {
               const Icon = ICONS[tech.icon];
               return (
-                <li key={tech.name}>
-                  <span className="pill px-3 py-1.5 text-[0.8125rem]">
-                    {Icon ? <Icon aria-hidden className="h-3.5 w-3.5" /> : null}
-                    {tech.name}
-                  </span>
+                <li key={tech.name} className="flex items-center gap-2.5 text-base text-fg-2 md:text-lg">
+                  {Icon ? <Icon aria-hidden className="h-5 w-5 shrink-0" /> : null}
+                  {tech.name}
                 </li>
               );
             })}
           </ul>
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }

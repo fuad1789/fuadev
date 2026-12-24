@@ -2,12 +2,16 @@
 
 import { useLanguage } from '@/app/providers';
 import { toWhatsAppLink } from '@/lib/format';
-import Reveal from './ui/Reveal';
 
 export default function Contact() {
   const { t } = useLanguage();
 
-  const secondaryLinks = [
+  const links = [
+    {
+      label: t.contact.whatsappLabel,
+      value: t.contact.whatsappNumber,
+      href: toWhatsAppLink(t.contact.whatsappNumber),
+    },
     { label: t.instagram.label, value: t.instagram.handle, href: t.instagram.url },
     { label: t.contact.githubLabel, value: t.contact.githubHandle, href: t.contact.githubUrl },
     {
@@ -18,52 +22,37 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="container-page py-16 sm:py-24">
-      <Reveal>
-        {/* Closing CTA panel — one clear action, not a table of channels */}
-        <div className="card rounded-3xl px-6 py-12 text-center sm:px-12 sm:py-16">
-          <span className="text-sm font-medium text-accent">{t.contact.eyebrow}</span>
+    <section id="contact" className="field-dark">
+      <div className="container-page py-20 sm:py-32">
+        <h2 className="display text-[clamp(3rem,10.5vw,10rem)]">{t.contact.title}</h2>
+        <p className="mt-6 max-w-prose text-lg leading-relaxed text-fg-2 sm:text-xl sm:leading-relaxed">
+          {t.contact.text}
+        </p>
 
-          <h2 className="mx-auto mt-2 max-w-2xl text-3xl font-semibold sm:text-[2.5rem] sm:leading-[1.1]">
-            {t.contact.title}
-          </h2>
+        <a
+          href={`mailto:${t.contact.email}`}
+          className="display mt-12 inline-block break-all text-[clamp(1.75rem,4.6vw,4.25rem)] text-accent transition-colors hover:text-fg"
+        >
+          {t.contact.email}
+        </a>
 
-          <p className="mx-auto mt-4 max-w-prose text-base leading-relaxed text-fg-2">
-            {t.contact.text}
-          </p>
-
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a
-              href={`mailto:${t.contact.email}`}
-              className="inline-flex w-full items-center justify-center rounded-lg bg-fg px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 sm:w-auto"
-            >
-              {t.contact.email}
-            </a>
-            <a
-              href={toWhatsAppLink(t.contact.whatsappNumber)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center rounded-lg border border-line bg-bg px-5 py-2.5 text-sm font-medium shadow-sm transition-colors hover:bg-muted sm:w-auto"
-            >
-              {t.contact.whatsappLabel}
-            </a>
-          </div>
-
-          <div className="mt-8 flex items-center justify-center gap-6 text-sm">
-            {secondaryLinks.map((link) => (
+        <ul className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
+          {links.map((link) => (
+            <li key={link.label}>
               <a
-                key={link.label}
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-fg-2 underline-offset-4 transition-colors hover:text-fg hover:underline"
+                className="block border-t border-line-strong py-4 transition-colors hover:border-accent hover:text-accent"
               >
-                {link.label}
+                <span className="block text-sm text-fg-3">{link.label}</span>
+                <span className="mt-1 block text-lg font-semibold">{link.value}</span>
               </a>
-            ))}
-          </div>
-        </div>
-      </Reveal>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-base text-fg-2">{t.instagram.pitch}</p>
+      </div>
     </section>
   );
 }

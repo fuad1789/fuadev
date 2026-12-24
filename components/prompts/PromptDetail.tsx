@@ -23,33 +23,27 @@ export default function PromptDetail({ prompt }: { prompt: LoadedPrompt }) {
     <div className="container-page py-10 sm:py-14">
       <Link
         href="/prompts"
-        className="inline-flex items-center gap-1.5 text-sm text-fg-3 transition-colors hover:text-fg"
+        className="inline-flex items-center gap-1.5 text-base font-semibold text-fg-2 transition-colors hover:text-accent"
       >
         <span aria-hidden>←</span>
         {t.prompts.back}
       </Link>
 
-      <h1 className="mt-6 max-w-3xl text-[2rem] font-semibold leading-[1.12] sm:text-[2.75rem]">
+      <h1 className="mt-6 display title-page max-w-5xl">
         {prompt.title}
       </h1>
 
-      <p className="mt-4 max-w-2xl text-base leading-relaxed text-fg-2">
+      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-fg-2">
         {prompt.summary[language]}
       </p>
 
-      <div className="mt-5 flex flex-wrap gap-2">
-        {prompt.tags.map((tag) => (
-          <span key={tag} className="pill">
-            {tag}
-          </span>
-        ))}
-      </div>
+      <ul className="tag-list mt-5">{prompt.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
 
-      <dl className="mt-8 grid grid-cols-2 gap-y-6 border-y border-line py-6 sm:grid-cols-4">
+      <dl className="mt-8 grid grid-cols-2 gap-y-6 border-y border-line-strong py-6 sm:grid-cols-4">
         {meta.map((item) => (
           <div key={item.label} className="pr-4">
-            <dt className="text-xs text-fg-3">{item.label}</dt>
-            <dd className="mt-1 text-sm font-medium">{item.value}</dd>
+            <dt className="text-sm text-fg-3">{item.label}</dt>
+            <dd className="mt-1 text-base font-semibold">{item.value}</dd>
           </div>
         ))}
       </dl>
@@ -57,14 +51,14 @@ export default function PromptDetail({ prompt }: { prompt: LoadedPrompt }) {
       <div className="mt-8 grid gap-6 lg:grid-cols-3">
         <aside className="lg:order-2">
           <div className="card p-5 lg:sticky lg:top-24">
-            <h2 className="text-sm font-semibold">{t.prompts.howToTitle}</h2>
+            <h2 className="text-lg font-semibold">{t.prompts.howToTitle}</h2>
 
             <ol className="mt-4 space-y-3">
               {steps.map((step, index) => (
                 <li key={step} className="flex gap-3 text-sm leading-relaxed text-fg-2">
                   <span
                     aria-hidden
-                    className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-muted-2 text-xs font-medium text-fg"
+                    className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-bg"
                   >
                     {index + 1}
                   </span>

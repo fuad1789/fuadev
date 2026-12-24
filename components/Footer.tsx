@@ -8,8 +8,8 @@ export default function Footer() {
   const name = language === 'az' ? 'Fuad Bağıyev' : 'Fuad Bagiyev';
 
   return (
-    <footer className="border-t border-line">
-      <div className="container-page flex flex-col items-center justify-between gap-3 py-8 sm:flex-row">
+    <footer className="field-dark">
+      <div className="container-page flex flex-col items-center justify-between gap-3 pb-28 pt-8 sm:flex-row">
         <p className="text-sm text-fg-3">
           © {year} {name}
         </p>

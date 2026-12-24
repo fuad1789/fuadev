@@ -24,29 +24,14 @@ const config: Config = {
         },
         accent: {
           DEFAULT: "rgb(var(--accent-rgb) / <alpha-value>)",
-          soft: "rgb(var(--accent-soft-rgb) / <alpha-value>)",
         },
-        success: "rgb(var(--success-rgb) / <alpha-value>)",
       },
       borderColor: {
         DEFAULT: "rgb(var(--border-rgb) / <alpha-value>)",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
-      },
-      boxShadow: {
-        sm: "var(--shadow-sm)",
-        md: "var(--shadow-md)",
-        lg: "var(--shadow-lg)",
-      },
-      borderRadius: {
-        lg: "0.625rem",
-        xl: "0.875rem",
-        "2xl": "1rem",
-        "3xl": "1.25rem",
-      },
-      spacing: {
-        header: "var(--header-h)",
+        display: ["var(--font-display)", "ui-sans-serif", "sans-serif"],
       },
       maxWidth: {
         prose: "42rem",

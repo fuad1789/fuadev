@@ -2,7 +2,7 @@
 
 import { LanguageProvider } from './providers';
 import SkipLink from '@/components/ui/SkipLink';
-import Header from '@/components/Header';
+import Dock from '@/components/Dock';
 import Intro from '@/components/Intro';
 import Projects from '@/components/Projects';
 import Demos from '@/components/Demos';
@@ -16,17 +16,17 @@ export default function Home() {
   return (
     <LanguageProvider>
       <SkipLink />
-      <Header />
+      <Dock />
 
-      <main id="main">
-        <Intro />
-        <Projects />
-        <Demos />
-        <Skills />
-        <Prompts />
-        <Guides />
-        <Contact />
-      </main>
+        <main id="main">
+          <Intro />
+          <Projects />
+          <Demos />
+          <Skills />
+          <Prompts />
+          <Guides />
+          <Contact />
+        </main>
 
       <Footer />
     </LanguageProvider>

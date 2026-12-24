@@ -3,86 +3,45 @@
 import Image from 'next/image';
 import { useLanguage } from '@/app/providers';
 import type { ProjectItem } from '@/lib/translations';
-import { toDisplayHost } from '@/lib/format';
-import Reveal from './ui/Reveal';
 import SectionHeader from './ui/SectionHeader';
-import StatusBadge from './ui/StatusBadge';
 
 const GITHUB_URL = 'https://github.com/fuad1789';
 
-/** Stack strings are authored as "Next.js · MongoDB · Nginx" — one pill each. */
-function toStackTags(stack?: string): string[] {
-  if (!stack) return [];
-  return stack
-    .split('·')
-    .map((part) => part.trim())
-    .filter(Boolean);
-}
-
+/** The whole card is one link: picture, name, and what it is. */
 function ProjectCard({ project }: { project: ProjectItem }) {
-  const host = toDisplayHost(project.linkUrl);
-  const tags = toStackTags(project.stack);
-
   return (
-    <a
-      href={project.linkUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="card card-interactive group flex h-full flex-col overflow-hidden"
-    >
-      {/* Screenshot inset in the card, the way product sites frame previews */}
-      <div className="p-2">
-        <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-line bg-muted">
-          <Image
-            src={`/screenshots${project.image}`}
-            alt={`${project.name} — ${project.kind}`}
-            fill
-            sizes="(max-width: 768px) 92vw, (max-width: 1280px) 46vw, 560px"
-            className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-          />
-        </div>
+    <a href={project.linkUrl} target="_blank" rel="noopener noreferrer" className="group block">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-muted">
+        <Image
+          src={`/screenshots${project.image}`}
+          alt=""
+          fill
+          sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 430px"
+          className="object-cover object-top transition-opacity group-hover:opacity-90"
+        />
       </div>
-
-      <div className="flex flex-1 flex-col px-5 pb-5 pt-3 sm:px-6 sm:pb-6">
-        <div className="flex items-center gap-3">
-          <h3 className="text-lg font-semibold tracking-tight sm:text-xl">
-            {project.name}
-          </h3>
-          <span
-            aria-hidden
-            className="text-fg-3 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg"
-          >
-            ↗
-          </span>
-          <span className="ml-auto hidden text-sm text-fg-3 sm:block">{host}</span>
-        </div>
-
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          <StatusBadge tone={project.statusTone} label={project.status} />
-          <span className="text-sm text-fg-3">{project.kind}</span>
-        </div>
-
-        <p className="mt-4 text-sm leading-relaxed text-fg-2">{project.description}</p>
-
-        {/* The achievement, given a highlighted callout rather than body text */}
-        <div className="mt-4 rounded-xl border border-accent/15 bg-accent-soft px-4 py-3">
+      <div className="mt-4 flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <h3 className="display text-[1.5rem] md:text-[1.75rem]">{project.name}</h3>
+          <p className="mt-1 text-base text-fg-3">{project.kind}</p>
           {project.award ? (
-            <p className="mb-1.5 text-sm font-semibold text-accent">
-              {project.award.value} · {project.award.label}
+            <p className="mt-1 text-base font-semibold">
+              {project.award.label}, {project.award.value}
             </p>
           ) : null}
-          <p className="text-sm leading-relaxed text-fg-2">{project.highlight}</p>
         </div>
-
-        {tags.length > 0 ? (
-          <div className="mt-auto flex flex-wrap gap-2 pt-5">
-            {tags.map((tag) => (
-              <span key={tag} className="pill">
-                {tag}
-              </span>
-            ))}
-          </div>
-        ) : null}
+        <svg
+          aria-hidden
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="mt-1 h-6 w-6 shrink-0"
+        >
+          <path d="M7 17 17 7M8 7h9v9" />
+        </svg>
       </div>
     </a>
   );
@@ -92,32 +51,20 @@ export default function Projects() {
   const { t } = useLanguage();
 
   return (
-    <section id="work" className="container-page py-16 sm:py-24">
-      <SectionHeader
-        eyebrow={t.projects.eyebrow}
-        title={t.projects.title}
-        subtitle={t.projects.subtitle}
-        action={
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg border border-line bg-bg px-4 py-2 text-sm font-medium shadow-sm transition-colors hover:bg-muted"
-          >
-            {t.projects.seeAll}
-            <span aria-hidden className="text-fg-3">
-              ↗
-            </span>
-          </a>
-        }
-      />
+    <section id="work" className="field-white">
+      <div className="container-page py-20 sm:py-28">
+        <SectionHeader
+          title={t.projects.title}
+          link={{ href: GITHUB_URL, label: t.projects.seeAll }}
+        />
 
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-        {t.projects.items.map((project, i) => (
-          <Reveal key={project.name} delay={(i % 2) * 0.06} y={16}>
-            <ProjectCard project={project} />
-          </Reveal>
-        ))}
+        <ul className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 sm:gap-y-14 lg:grid-cols-3">
+          {t.projects.items.map((project) => (
+            <li key={project.name}>
+              <ProjectCard project={project} />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

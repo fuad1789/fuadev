@@ -43,6 +43,12 @@ export interface Translations {
     guides: string;
     contact: string;
     skip: string;
+    label: string;
+    home: string;
+    menu: string;
+    close: string;
+    /** Written in the language it switches to. */
+    switchLanguage: string;
   };
   /** Opening section — introduction and background in one block. */
   intro: {
@@ -50,10 +56,12 @@ export interface Translations {
     role: string;
     /** The large opening line — says what he does, not who he is. */
     statement: string;
-    lede: string;
+    /** The work shown in the opening. `image` is a file name without its extension. */
+    made: Array<{ name: string; what: string; url: string; image: string; height: number }>;
+    works: string;
+    previous: string;
+    next: string;
     body: string;
-    primaryButton: string;
-    secondaryButton: string;
     availability: string;
     stats: Array<{ value: string; label: string }>;
   };
@@ -62,11 +70,6 @@ export interface Translations {
     title: string;
     subtitle: string;
     seeAll: string;
-    specs: {
-      kind: string;
-      status: string;
-      stack: string;
-    };
     items: ProjectItem[];
   };
   demos: {
@@ -126,7 +129,6 @@ export interface Translations {
   skills: {
     eyebrow: string;
     title: string;
-    servicesTitle: string;
     technologiesTitle: string;
     services: string[];
     technologies: Array<{ name: string; icon: string }>;
@@ -171,15 +173,26 @@ export const translations: Record<Language, Translations> = {
       guides: "Bələdçilər",
       contact: "Əlaqə",
       skip: "Məzmuna keç",
+      label: "Əsas naviqasiya",
+      home: "əvvələ qayıt",
+      menu: "Menyu",
+      close: "Bağla",
+      switchLanguage: "Switch to English",
     },
     intro: {
       name: "Fuad Bağıyev",
       role: "Full-stack developer",
       statement: "Real istifadəçisi olan məhsullar qururam.",
-      lede: "Kurs mərkəzləri üçün high-load LMS, geyim marketplace-i və universitetin rəsmi portalları — 4 ildən çoxdur production mühitində.",
+      made: [
+        { name: "Azeri Edu", what: "Kurs mərkəzləri üçün LMS", url: "https://azeri.edu.az", image: "azeri-edu", height: 1834 },
+        { name: "İdea İnşaat", what: "Tikinti şirkətinin saytı", url: "https://www.ideainshaat.az/az", image: "ideainshaat", height: 4600 },
+        { name: "sdu.edu.az", what: "Universitetin rəsmi saytı", url: "https://sdu.edu.az", image: "sdu", height: 4000 },
+        { name: "SDU Dayanıqlı İnkişaf", what: "Universitetin SDG portalı", url: "https://sustainability.sdu.edu.az", image: "dayaniqli-inkisaf", height: 4000 },
+      ],
+      works: "Seçilmiş işlər",
+      previous: "Əvvəlki iş",
+      next: "Növbəti iş",
       body: "Sumqayıt Dövlət Universitetinin tələbəsiyəm. Şablonla deyil, problemlə başlayıram — minimal dizaynlı, AI ilə gücləndirilmiş və real istifadəçisi olan məhsullar qurmağa çalışıram.",
-      primaryButton: "İşlərə bax",
-      secondaryButton: "Əlaqə saxla",
       availability: "Yeni layihələrə açığam",
       stats: [
         { value: "4+", label: "İl təcrübə" },
@@ -194,11 +207,6 @@ export const translations: Record<Language, Translations> = {
       subtitle:
         "Real biznes mühitində və rəsmi qurumlarda istifadə olunan əsas işlərim.",
       seeAll: "GitHub",
-      specs: {
-        kind: "Növ",
-        status: "Status",
-        stack: "Stack",
-      },
       items: [
         {
           name: "Azeri Edu",
@@ -466,7 +474,6 @@ export const translations: Record<Language, Translations> = {
     skills: {
       eyebrow: "Bacarıqlar",
       title: "Nə ilə işləyirəm",
-      servicesTitle: "Xidmətlər",
       technologiesTitle: "Texnologiyalar",
       services: [
         "Full-stack web development",
@@ -523,15 +530,26 @@ export const translations: Record<Language, Translations> = {
       guides: "Guides",
       contact: "Contact",
       skip: "Skip to content",
+      label: "Main navigation",
+      home: "back to start",
+      menu: "Menu",
+      close: "Close",
+      switchLanguage: "Azərbaycan dilinə keç",
     },
     intro: {
       name: "Fuad Bagiyev",
       role: "Full-stack developer",
       statement: "I build products that real people use.",
-      lede: "A high-load LMS for course centers, a clothing marketplace and official university portals — in production for 4+ years.",
+      made: [
+        { name: "Azeri Edu", what: "LMS for course centers", url: "https://azeri.edu.az", image: "azeri-edu", height: 1834 },
+        { name: "İdea İnşaat", what: "Construction company site", url: "https://www.ideainshaat.az/az", image: "ideainshaat", height: 4600 },
+        { name: "sdu.edu.az", what: "Official university site", url: "https://sdu.edu.az", image: "sdu", height: 4000 },
+        { name: "SDU Sustainability", what: "The university's SDG portal", url: "https://sustainability.sdu.edu.az", image: "dayaniqli-inkisaf", height: 4000 },
+      ],
+      works: "Selected work",
+      previous: "Previous work",
+      next: "Next work",
       body: "I'm a student at Sumgayit State University. I start with the problem rather than a template — minimal, AI-supported products that end up with real users.",
-      primaryButton: "View work",
-      secondaryButton: "Get in touch",
       availability: "Available for new projects",
       stats: [
         { value: "4+", label: "Years experience" },
@@ -546,11 +564,6 @@ export const translations: Record<Language, Translations> = {
       subtitle:
         "High-impact products developed for real business and official environments.",
       seeAll: "GitHub",
-      specs: {
-        kind: "Kind",
-        status: "Status",
-        stack: "Stack",
-      },
       items: [
         {
           name: "Azeri Edu",
@@ -818,7 +831,6 @@ export const translations: Record<Language, Translations> = {
     skills: {
       eyebrow: "Capabilities",
       title: "What I work with",
-      servicesTitle: "Services",
       technologiesTitle: "Technologies",
       services: [
         "Full-stack web development",

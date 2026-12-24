@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import Link from 'next/link';
 import { useLanguage } from '@/app/providers';
 import { toDisplayDate } from '@/lib/format';
+import { SITE_HOST } from '@/lib/site';
 import type { LoadedGuide } from '@/lib/guides';
 import { parseMarkdown, spansToText, toSlug } from '@/lib/markdown';
 import GuideBody from './GuideBody';
@@ -39,33 +40,27 @@ export default function GuideDetail({ guide }: { guide: LoadedGuide }) {
     <div className="container-page py-10 sm:py-14">
       <Link
         href="/guides"
-        className="inline-flex items-center gap-1.5 text-sm text-fg-3 transition-colors hover:text-fg"
+        className="inline-flex items-center gap-1.5 text-base font-semibold text-fg-2 transition-colors hover:text-accent"
       >
         <span aria-hidden>←</span>
         {t.guides.back}
       </Link>
 
-      <h1 className="mt-6 max-w-3xl text-[2rem] font-semibold leading-[1.12] sm:text-[2.75rem]">
+      <h1 className="mt-6 display title-page max-w-5xl">
         {guide.title[language]}
       </h1>
 
-      <p className="mt-4 max-w-2xl text-base leading-relaxed text-fg-2">
+      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-fg-2">
         {guide.summary[language]}
       </p>
 
-      <div className="mt-5 flex flex-wrap gap-2">
-        {guide.tags.map((tag) => (
-          <span key={tag} className="pill">
-            {tag}
-          </span>
-        ))}
-      </div>
+      <ul className="tag-list mt-5">{guide.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
 
-      <dl className="mt-8 grid grid-cols-2 gap-y-6 border-y border-line py-6 sm:grid-cols-4">
+      <dl className="mt-8 grid grid-cols-2 gap-y-6 border-y border-line-strong py-6 sm:grid-cols-4">
         {meta.map((item) => (
           <div key={item.label} className="pr-4">
-            <dt className="text-xs text-fg-3">{item.label}</dt>
-            <dd className="mt-1 text-sm font-medium">{item.value}</dd>
+            <dt className="text-sm text-fg-3">{item.label}</dt>
+            <dd className="mt-1 text-base font-semibold">{item.value}</dd>
           </div>
         ))}
       </dl>
@@ -73,7 +68,7 @@ export default function GuideDetail({ guide }: { guide: LoadedGuide }) {
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
         <aside className="min-w-0 lg:order-2">
           <div className="card p-5 lg:sticky lg:top-24">
-            <h2 className="text-sm font-semibold">{t.guides.onThisPage}</h2>
+            <h2 className="text-lg font-semibold">{t.guides.onThisPage}</h2>
 
             <nav aria-label={t.guides.onThisPage}>
               <ol className="mt-4 space-y-2.5">
@@ -81,7 +76,7 @@ export default function GuideDetail({ guide }: { guide: LoadedGuide }) {
                   <li key={item.id} className="flex gap-3 text-sm leading-snug">
                     <span
                       aria-hidden
-                      className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-muted-2 text-xs font-medium text-fg"
+                      className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-bg"
                     >
                       {index + 1}
                     </span>
@@ -98,8 +93,8 @@ export default function GuideDetail({ guide }: { guide: LoadedGuide }) {
 
             {guide.shortPath ? (
               <div className="mt-5 border-t border-line pt-4">
-                <p className="text-xs text-fg-3">{t.guides.shortLink}</p>
-                <p className="mt-1 font-mono text-sm font-medium">fuadev.com{guide.shortPath}</p>
+                <p className="text-sm text-fg-3">{t.guides.shortLink}</p>
+                <p className="mt-1 font-mono text-sm font-medium">{SITE_HOST}{guide.shortPath}</p>
               </div>
             ) : null}
           </div>

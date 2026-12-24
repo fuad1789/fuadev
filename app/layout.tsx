@@ -1,17 +1,24 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Encode_Sans, Encode_Sans_Condensed } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { BRAND, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-/* One neutral grotesk across the whole UI — the modern product-site default. */
-const inter = Inter({
+/* Both cover Azerbaijani in full (ə, Ə, ₼). Check that before swapping either. */
+const sans = Encode_Sans({
   subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
 
-const SITE_URL = "https://fuadev.com";
+const display = Encode_Sans_Condensed({
+  subsets: ["latin", "latin-ext"],
+  weight: ["600"],
+  variable: "--font-display",
+  display: "swap",
+});
+
 /* Shared with the /manat zone so one GA4 property counts the whole site. */
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 const TITLE = "Fuad Bağıyev — Full-stack developer";
@@ -25,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s — Fuad Bağıyev",
   },
   description: DESCRIPTION,
-  applicationName: "fuadev",
+  applicationName: BRAND,
   authors: [{ name: "Fuad Bağıyev", url: SITE_URL }],
   creator: "Fuad Bağıyev",
   keywords: [
@@ -79,7 +86,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="az" className={inter.variable}>
+    <html lang="az" className={`${sans.variable} ${display.variable}`}>
       <body>
         {children}
         <script

@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import { LanguageProvider } from '@/app/providers';
 import SkipLink from '@/components/ui/SkipLink';
-import Header from '@/components/Header';
+import Dock from '@/components/Dock';
 import Footer from '@/components/Footer';
 
 /**
@@ -15,8 +15,8 @@ export default function PromptsLayout({ children }: { children: ReactNode }) {
   return (
     <LanguageProvider>
       <SkipLink />
-      <Header />
-      <main id="main">{children}</main>
+      <Dock />
+        <main id="main" className="field-plain">{children}</main>
       <Footer />
     </LanguageProvider>
   );

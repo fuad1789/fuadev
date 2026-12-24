@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { SITE_HOST } from '@/lib/site';
 
 export const runtime = 'edge';
 
@@ -10,13 +11,6 @@ export const contentType = 'image/png';
  * Latin-only copy on purpose: ImageResponse falls back to a bundled font that
  * does not cover Azerbaijani glyphs (ə, ğ, ı), which would render as tofu.
  */
-const STATS = [
-  { value: '4+', label: 'YEARS' },
-  { value: '9', label: 'PRODUCTION PROJECTS' },
-  { value: '3', label: 'OFFICIAL PORTALS' },
-  { value: '2.000', label: 'SUPVC GRANT' },
-];
-
 export default function OpengraphImage() {
   return new ImageResponse(
     (
@@ -26,70 +20,19 @@ export default function OpengraphImage() {
           height: '100%',
           display: 'flex',
           flexDirection: 'column',
-          justifyContent: 'space-between',
-          background: '#ffffff',
-          color: '#111318',
-          padding: '64px 72px',
+          justifyContent: 'flex-end',
+          padding: 72,
+          background: '#0e0f11',
+          color: '#ffffff',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <div style={{ fontSize: 22, fontWeight: 700, letterSpacing: '-0.03em' }}>
-            fuadev<span style={{ color: '#255ce6' }}>.</span>
-          </div>
-          <div style={{ flex: 1, height: 1, background: 'rgba(17,19,24,0.12)' }} />
-          <div style={{ fontSize: 16, letterSpacing: '0.24em', color: '#717783' }}>
-            PORTFOLIO
-          </div>
-        </div>
-
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div
-            style={{
-              fontSize: 116,
-              fontWeight: 700,
-              letterSpacing: '-0.045em',
-              lineHeight: 1,
-            }}
-          >
-            Fuad Bagiyev
-          </div>
-          <div
-            style={{
-              marginTop: 24,
-              fontSize: 26,
-              letterSpacing: '0.16em',
-              color: '#525863',
-            }}
-          >
-            FULL-STACK DEVELOPER
-          </div>
-        </div>
-
-        <div style={{ display: 'flex', gap: 48 }}>
-          {STATS.map((stat) => (
-            <div
-              key={stat.label}
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                borderTop: '2px solid #111318',
-                paddingTop: 12,
-                minWidth: 200,
-              }}
-            >
-              <div style={{ fontSize: 40, fontWeight: 700, letterSpacing: '-0.03em' }}>
-                {stat.value}
-              </div>
-              <div
-                style={{ marginTop: 6, fontSize: 15, letterSpacing: '0.2em', color: '#717783' }}
-              >
-                {stat.label}
-              </div>
-            </div>
-          ))}
+        <div style={{ fontSize: 136, lineHeight: 1, letterSpacing: '-0.04em' }}>Fuad Bagiyev</div>
+        <div style={{ marginTop: 32, display: 'flex', justifyContent: 'space-between', fontSize: 38, color: '#c4c8ce' }}>
+          <div>Full-stack developer</div>
+          <div>{SITE_HOST}</div>
         </div>
       </div>
     ),
-    size
+    size,
   );
 }

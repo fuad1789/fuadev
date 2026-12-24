@@ -15,7 +15,9 @@ export interface Guide {
   slug: string;
   title: Localized<string>;
   category: Localized<string>;
-  /** One or two sentences — the card and the meta description. */
+  /** One line for the card. */
+  short: Localized<string>;
+  /** One or two sentences — the page and the meta description. */
   summary: Localized<string>;
   /** Who the guide is written for, shown in the meta row. */
   level: Localized<string>;
@@ -52,6 +54,10 @@ export const guides: Guide[] = [
     category: {
       az: "Deployment",
       en: "Deployment",
+    },
+    short: {
+      az: "GitHub və Vercel ilə pulsuz, 5 dəqiqəyə.",
+      en: "Free, in five minutes, with GitHub and Vercel.",
     },
     summary: {
       az: "Kompüterində işləyən sayt niyə başqasında açılmır və onu GitHub ilə Vercel-də pulsuz, 5 dəqiqəyə necə yayımlayırsan — öz domenini bağlamağa qədər.",

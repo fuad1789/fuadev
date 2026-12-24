@@ -9,7 +9,9 @@ export interface Prompt {
   /** Shown as-is in both languages; product names are not translated. */
   title: string;
   category: Localized<string>;
-  /** One or two sentences — the card and the meta description. */
+  /** One line for the card. */
+  short: Localized<string>;
+  /** One or two sentences — the page and the meta description. */
   summary: Localized<string>;
   /** What the reader has to paste in after the prompt for it to work. */
   input: Localized<string>;
@@ -41,6 +43,10 @@ export const prompts: Prompt[] = [
       az: "Veb sayt dizaynı",
       en: "Website design",
     },
+    short: {
+      az: "Restoran, salon, klinika kimi yerli bizneslər üçün tək fayllıq sayt.",
+      en: "A single-file site for a restaurant, salon, clinic or other local business.",
+    },
     summary: {
       az: "Kiçik, fiziki bizneslər — restoran, salon, təmir emalatxanası, klinika, tikinti şirkəti — üçün tək fayllıq sayt qurdurmaq üçün prompt. Bənövşəyi-mavi qradienti, boş şüarları və saxta etibar bloklarını adbaad qadağan edir, saytı isə tək bir hədəfin ətrafında qurur: zəng, sifariş və ya ünvana gəliş.",
       en: "The prompt for building a single-file site for a local, physical business — restaurant, salon, repair shop, clinic, construction company. It bans the purple-blue gradient, empty slogans and fake trust blocks by name, and builds the page around one job: a call, an order or a visit.",
@@ -59,6 +65,10 @@ export const prompts: Prompt[] = [
     category: {
       az: "Veb sayt dizaynı",
       en: "Website design",
+    },
+    short: {
+      az: "Google Maps-dəki biznes məlumatından ona özəl sayt.",
+      en: "A custom website from a business's Google Maps listing.",
     },
     summary: {
       az: "Google Maps-dən götürülmüş biznes məlumatını təhlil edib həmin bizneslə uyğun, şablona bənzəməyən premium sayt qurdurmaq üçün tam prompt. AI görünüşlü dizayn, uydurma məzmun və hazır şablon strukturunu qadağan edən qaydalar daxildir.",

@@ -1,10 +1,8 @@
 'use client';
 
-import Link from 'next/link';
 import { useLanguage } from '@/app/providers';
 import { prompts } from '@/lib/prompts';
 import PromptCard from './prompts/PromptCard';
-import Reveal from './ui/Reveal';
 import SectionHeader from './ui/SectionHeader';
 
 /**
@@ -18,28 +16,15 @@ export default function Prompts() {
   if (prompts.length === 0) return null;
 
   return (
-    <section id="prompts" className="border-y border-line bg-muted">
-      <div className="container-page py-16 sm:py-24">
-        <SectionHeader
-          eyebrow={t.prompts.eyebrow}
-          title={t.prompts.title}
-          subtitle={t.prompts.subtitle}
-          action={
-            <Link
-              href="/prompts"
-              className="inline-flex items-center gap-2 rounded-lg border border-line bg-bg px-4 py-2.5 text-sm font-medium shadow-sm transition-colors hover:bg-muted-2"
-            >
-              {t.prompts.seeAll}
-              <span aria-hidden>→</span>
-            </Link>
-          }
-        />
+    <section id="prompts" className="field-plain">
+      <div className="container-page py-20 sm:py-28">
+        <SectionHeader title={t.prompts.title} link={{ href: '/prompts', label: t.prompts.seeAll }} />
 
-        <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {prompts.slice(0, 4).map((prompt, index) => (
-            <Reveal as="li" key={prompt.slug} delay={(index % 2) * 0.05} y={14}>
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+          {prompts.slice(0, 4).map((prompt) => (
+            <li key={prompt.slug} className="md:only:col-span-2">
               <PromptCard prompt={prompt} />
-            </Reveal>
+            </li>
           ))}
         </ul>
       </div>

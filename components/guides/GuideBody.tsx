@@ -9,13 +9,13 @@ import { spansToText, toSlug, type InlineSpan, type MarkdownBlock } from '@/lib/
  */
 
 const HEADING_CLASS: Record<1 | 2 | 3, string> = {
-  1: 'mt-14 scroll-mt-24 text-[1.375rem] font-semibold tracking-tight first:mt-0 sm:text-[1.625rem]',
+  1: 'mt-14 scroll-mt-24 display text-[1.75rem] first:mt-0 sm:text-[2.25rem]',
   2: 'mt-10 scroll-mt-24 text-lg font-semibold tracking-tight',
-  3: 'mt-8 scroll-mt-24 text-sm font-semibold uppercase tracking-wide text-accent',
+  3: 'mt-8 scroll-mt-24 text-sm font-semibold text-accent',
 };
 
 const CODE_CLASS =
-  'rounded-[0.3rem] border border-line bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-fg';
+  'border border-line bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-fg';
 
 function InlineLink({ href, text }: { href: string; text: string }) {
   const isExternal = /^https?:\/\//.test(href);
@@ -73,7 +73,7 @@ function Block({ block }: { block: MarkdownBlock }) {
 
   if (block.type === 'code') {
     return (
-      <pre className="mt-4 overflow-x-auto rounded-xl border border-line bg-muted px-4 py-3.5 font-mono text-[0.8125rem] leading-relaxed text-fg-2">
+      <pre className="mt-4 overflow-x-auto border border-line bg-muted px-4 py-3.5 font-mono text-[0.875rem] leading-relaxed text-fg-2">
         {block.text}
       </pre>
     );
@@ -83,7 +83,7 @@ function Block({ block }: { block: MarkdownBlock }) {
     const ListTag = block.ordered ? 'ol' : 'ul';
     return (
       <ListTag
-        className={`mt-4 space-y-2 pl-5 text-[1rem] leading-[1.75] text-fg-2 ${
+        className={`mt-4 space-y-2 pl-5 text-[1.0625rem] leading-[1.75] text-fg-2 ${
           block.ordered ? 'list-decimal' : 'list-disc'
         } marker:text-fg-3`}
       >
@@ -97,7 +97,7 @@ function Block({ block }: { block: MarkdownBlock }) {
   }
 
   return (
-    <p className="mt-4 text-[1rem] leading-[1.75] text-fg-2">
+    <p className="mt-4 text-[1.0625rem] leading-[1.75] text-fg-2">
       <Inline spans={block.spans} />
     </p>
   );

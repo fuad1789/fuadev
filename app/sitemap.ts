@@ -1,8 +1,7 @@
+import { SITE_URL } from '@/lib/site';
 import type { MetadataRoute } from 'next';
 import { guides } from '@/lib/guides';
 import { prompts } from '@/lib/prompts';
-
-const SITE_URL = 'https://fuadev.com';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const promptPages: MetadataRoute.Sitemap = prompts.map((prompt) => ({
