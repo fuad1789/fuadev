@@ -196,7 +196,7 @@ export const translations: Record<Language, Translations> = {
       availability: "Yeni layihələrə açığam",
       stats: [
         { value: "4+", label: "İl təcrübə" },
-        { value: "9", label: "Production layihə" },
+        { value: "8", label: "Production layihə" },
         { value: "3", label: "Rəsmi dövlət portalı" },
         { value: "5.000 ₼", label: "Qazanılan qrant" },
       ],
@@ -280,19 +280,6 @@ export const translations: Record<Language, Translations> = {
           stack: "Next.js · Recharts · i18n",
           linkUrl: "https://sustainability.sdu.edu.az",
           image: "/dayaniqli-inkisaf.png",
-        },
-        {
-          name: "Unim.az",
-          kind: "Tələbə Ekosistemi",
-          tag: "SaaS",
-          description:
-            "Tələbələr üçün akademik resurslar, kampus xəbərləri və sosial funksiyaları bir arada təqdim edən portal. Dərs cədvəli, elanlar və tələbələrarası ünsiyyət kimi gündəlik ehtiyacları əhatə edir.",
-          highlight:
-            "Tələbənin gündəlik kampus həyatını tək platformada sadələşdirən mərkəzi portal.",
-          status: "Aktiv",
-          statusTone: "live",
-          linkUrl: "https://unim.az",
-          image: "/unimaz.png",
         },
         {
           name: "Loyaltybar",
@@ -553,7 +540,7 @@ export const translations: Record<Language, Translations> = {
       availability: "Available for new projects",
       stats: [
         { value: "4+", label: "Years experience" },
-        { value: "9", label: "Production projects" },
+        { value: "8", label: "Production projects" },
         { value: "3", label: "Official state portals" },
         { value: "5.000 ₼", label: "Grants won" },
       ],
@@ -637,19 +624,6 @@ export const translations: Record<Language, Translations> = {
           stack: "Next.js · Recharts · i18n",
           linkUrl: "https://sustainability.sdu.edu.az",
           image: "/dayaniqli-inkisaf.png",
-        },
-        {
-          name: "Unim.az",
-          kind: "Student Ecosystem",
-          tag: "SaaS",
-          description:
-            "A student portal combining academic resources, campus news, and social features. Covers daily needs like class schedules, announcements, and peer-to-peer communication.",
-          highlight:
-            "A single platform that simplifies daily campus life for students.",
-          status: "Live",
-          statusTone: "live",
-          linkUrl: "https://unim.az",
-          image: "/unimaz.png",
         },
         {
           name: "Loyaltybar",
